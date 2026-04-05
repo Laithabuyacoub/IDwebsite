@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحقق من رقم الهوية الفلسطينية</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<h2>تحقق من رقم الهوية الفلسطينية</h2>
+<label for="idNumber">أدخل رقم الهوية (9 أرقام):</label>
+<input type="text" id="idNumber" maxlength="9" />
+<button onclick="validateId()">تحقق</button>
+
+<p id="message" class="error"></p>
+
+<script>
+    function isValidIdNumber(idNumber) {
+       
+        if (idNumber.length !== 9 || isNaN(idNumber)) {
+            return false;
+        }
+
+       
+        let total = 0;
+        for (let i = 0; i < idNumber.length; i++) {
+            let num = parseInt(idNumber[i]);
+            if (i % 2 === 0) {
+                total += num;
+            } else { 
+                let double = num * 2;
+                total += (double >= 10) ? (double - 9) : double;
+            }
+        }
+
+        return total % 10 === 0;
+    }
+
+    function validateId() {
+        const idNumber = document.getElementById("idNumber").value.trim();
+        const messageElement = document.getElementById("message");
+
+      
+        messageElement.textContent = "";
+
+        if (!idNumber) {
+            messageElement.textContent = "خطأ: الحقل إجباري والمدخل قيمة فارغة.";
+            return;
+        }
+
+        if (isNaN(idNumber)) {
+            messageElement.textContent = "خطأ: الحقل لا يقبل رموز أو أحرف.";
+            return;
+        }
+
+        if (isValidIdNumber(idNumber)) {
+            messageElement.textContent = "رقم الهوية صحيح.";
+            messageElement.className = "success";
+        } else {
+            messageElement.textContent = "خطأ: الرقم المدخل ليس رقم هوية صحيح.";
+            messageElement.className = "error";
+        }
+    }
+</script>
+
+</body>
+</html>
